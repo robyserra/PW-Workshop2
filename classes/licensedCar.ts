@@ -31,6 +31,7 @@ export class LicensedCar extends Car {
         if(this.currentSpeed > this.speedLimit) {
             const fine = 300;
             this._speedTicket += fine;
+            this.owner.bankAccount.withdraw(fine); // Homework - Withdraw the fine from the owner's bank account when a ticket is issued
         }
     }
 
